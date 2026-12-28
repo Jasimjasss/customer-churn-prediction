@@ -5,7 +5,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.predict import explain_customer, risk_level
-from src.preprocess import load_data, split_features_target
+from src.preprocess import FEATURES, load_data, split_features_target
+from src.segments import EXAMPLE_CUSTOMERS, tenure_band
 
 
 class ChurnTests(unittest.TestCase):
@@ -34,6 +35,15 @@ class ChurnTests(unittest.TestCase):
         }
         reasons = explain_customer(customer)
         self.assertTrue(any("Month-to-month" in reason for reason in reasons))
+
+    def test_example_customers_cover_all_features(self):
+        self.assertEqual(len(EXAMPLE_CUSTOMERS), 4)
+        for customer in EXAMPLE_CUSTOMERS.values():
+            self.assertEqual(set(customer), set(FEATURES))
+
+    def test_tenure_bands(self):
+        self.assertEqual(tenure_band(2), "0-12 months")
+        self.assertEqual(tenure_band(60), "49+ months")
 
 
 if __name__ == "__main__":

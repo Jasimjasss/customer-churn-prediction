@@ -23,9 +23,11 @@ and the target column `Churn` (Yes/No). Source: IBM sample data
 - Explores churn patterns (contract, internet service, payment method)
 - Trains and compares **Logistic Regression** and **Random Forest**
   with one-hot encoding + scaling inside a scikit-learn Pipeline
-- Streamlit dashboard: KPI cards, churn charts, model comparison, and a
-  customer form that returns churn probability, risk level, reasons, and
-  retention actions
+- Professional Streamlit dashboard: KPI cards, segment charts, model
+  comparison, realistic example customers (new fiber user, loyal two-year
+  customer, family bundle, senior phone-only), churn probability with
+  reasons and retention actions, highest-risk customer table, and a
+  downloadable top-100 retention call list
 
 ## Model results
 
